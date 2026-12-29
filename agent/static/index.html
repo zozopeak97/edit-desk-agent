@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit desk agent</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#0f1713;color:#eef6ef}*{box-sizing:border-box}body{margin:0}main{max-width:720px;margin:auto;padding:20px;min-height:100vh;display:flex;flex-direction:column}h1{font-size:1.5rem;margin:.2em 0}p.sub{color:#a9bfae;margin:0 0 14px}#log{flex:1}.msg{border-radius:12px;padding:10px 14px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;width:fit-content;max-width:92%}.me{background:#2f6b45;margin-inline-start:auto}.bot{background:#1b2a21;border:1px solid #33503e}details{margin-top:6px;color:#a9bfae;font-size:.82rem}form{display:flex;gap:8px;position:sticky;bottom:0;background:#0f1713;padding:10px 0}input{flex:1;min-width:0;font:inherit;padding:11px;border-radius:8px;border:1px solid #33503e;background:#16221b;color:inherit}button{font:inherit;padding:0 18px;border-radius:8px;border:0;background:#8fe0a8;color:#0d2015;font-weight:700;cursor:pointer}button:disabled{opacity:.5}.examples{display:flex;flex-wrap:wrap;gap:8px}.examples button{background:#1b2a21;color:#cfe6d5;border:1px solid #33503e;padding:7px 12px;font-weight:500}
+</style><main><h1>Edit desk agent · <span lang="ar">مساعد المونتاج</span></h1><p class="sub">Timecode, clip totals, notes, tasks and project documents. Runs on this computer.</p>
+<div class="examples"><button type="button">How many frames is 00:01:30:12 at 24 fps?</button><button type="button" dir="rtl">اجمع هالمقاطع على 25 فريم: 00:45 و 01:30 و 00:20</button><button type="button">What is the delivery frame rate in the project documents?</button></div>
+<div id="log" role="log" aria-live="polite"></div>
+<form><input id="q" dir="auto" autocomplete="off" maxlength="2000" aria-label="Your message" placeholder="Ask · اسأل"><button id="send">Send</button></form></main>
+<script>
+const log=document.getElementById('log'),q=document.getElementById('q'),send=document.getElementById('send'),session=Math.random().toString(36).slice(2);
+function add(kind,text){const d=document.createElement('div');d.className='msg '+kind;d.dir='auto';d.textContent=text;log.append(d);d.scrollIntoView({block:'nearest'});return d;}
+async function ask(text){add('me',text);const bubble=add('bot','…');send.disabled=true;
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,session})});const out=await r.json();bubble.textContent=out.answer||out.error;
+  if(out.steps?.length){const det=document.createElement('details'),s=document.createElement('summary');s.textContent=`${out.steps.length} tool call(s) · ${out.seconds}s`;det.append(s);for(const step of out.steps){const line=document.createElement('div');line.dir='auto';line.textContent=`${step.tool} ${JSON.stringify(step.args)} → ${step.result}`;det.append(line);}bubble.append(det);}}
+ catch{bubble.textContent='The agent is not reachable.';}finally{send.disabled=false;q.focus();bubble.scrollIntoView({block:'nearest'});}}
+document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const t=q.value.trim();if(t&&!send.disabled){q.value='';ask(t);}});
+for(const b of document.querySelectorAll('.examples button'))b.addEventListener('click',()=>{if(!send.disabled)ask(b.textContent);});
+</script></html>

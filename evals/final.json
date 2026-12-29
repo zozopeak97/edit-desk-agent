@@ -1,0 +1,10 @@
+[
+ {"id":"f-tc","ask":"I need the frame count for 00:10:00:00, we shoot 25","tool":"timecode_to_frames","expect":"15000"},
+ {"id":"f-ar-total","ask":"قديش طول هالمقاطع سوا على 25؟ 02:00 و 03:15","tool":"total_duration","expect":"00:05:15:00"},
+ {"id":"f-back","ask":"frame 2400 at 24 fps, what's the time code?","tool":"frames_to_timecode","expect":"00:01:40:00"},
+ {"id":"f-note","ask":"keep in mind the logo sits top left","tool":"save_note","expect":"logo"},
+ {"id":"f-task","ask":"لازم ضيف عالمهام تصدير الترجمة","tool":"add_task","expect":"الترجمة"},
+ {"id":"f-list","ask":"what's still on my to-do list?","tool":"list_tasks","expect":"الترجمة"},
+ {"id":"f-docs","ask":"does the spec say anything about vertical video size?","tool":"search_docs","expect":"1920"},
+ {"id":"f-math","ask":"divide 7200 by 24","tool":"calculate","expect":"300"}
+]

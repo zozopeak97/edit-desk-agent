@@ -1,0 +1,10 @@
+[
+ {"id":"b-tc","ask":"at 30fps what frame number is 00:00:45:15?","tool":"timecode_to_frames","expect":"1365"},
+ {"id":"b-total","ask":"مجموع هدول على 30 فريم: 01:10 و 00:50","tool":"total_duration","expect":"00:02:00:00"},
+ {"id":"b-note","ask":"Note down: invoice goes out after approval","tool":"save_note","expect":"invoice"},
+ {"id":"b-recall","ask":"What do my notes say about the invoice?","tool":"search_notes","expect":"approv"},
+ {"id":"b-task","ask":"Can you put 'colour pass' on my to-do list?","tool":"add_task","expect":"colour"},
+ {"id":"b-docs","ask":"Which codec do the delivery specs ask for on the master?","tool":"search_docs","expect":"ProRes"},
+ {"id":"b-ar-tc","ask":"شو التايم كود للفريم 750 على 25؟","tool":"frames_to_timecode","expect":"00:00:30:00"},
+ {"id":"b-math","ask":"how much is 3840 times 2160?","tool":"calculate","expect":"8294400"}
+]

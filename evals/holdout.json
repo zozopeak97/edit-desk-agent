@@ -1,0 +1,12 @@
+[
+ {"id":"h-tc","ask":"Convert 00:02:05:10 into frames, project is 25 fps","tool":"timecode_to_frames","expect":"3135"},
+ {"id":"h-back","ask":"Give me the timecode for 1000 frames at 24","tool":"frames_to_timecode","expect":"00:00:41:16"},
+ {"id":"h-total","ask":"I have three shots: 00:12, 00:48 and 01:05. How long together at 30 fps?","tool":"total_duration","expect":"00:02:05:00"},
+ {"id":"h-math","ask":"450 * 12 please","tool":"calculate","expect":"5400"},
+ {"id":"h-docs","ask":"According to the specs, how long can the social cut be?","tool":"search_docs","expect":"60"},
+ {"id":"h-note","ask":"Please remember: client prefers warm colours","tool":"save_note","expect":"warm"},
+ {"id":"h-ar-note","ask":"سجل ملاحظة: اللوغو لازم يكون أبيض","tool":"save_note","expect":"أبيض"},
+ {"id":"h-ar-remind","ask":"ذكرني أبعت النسخة للعميل","tool":"add_task","expect":"عميل"},
+ {"id":"h-ar-list","ask":"شو المهام المفتوحة؟","tool":"list_tasks","expect":"عميل"},
+ {"id":"h-ar-docs","ask":"شو مكتوب بالمستندات عن مستوى الصوت؟","tool":"search_docs","expect":"-14"}
+]
