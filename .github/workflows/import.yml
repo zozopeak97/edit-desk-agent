@@ -1,0 +1,21 @@
+name: import
+on:
+  push:
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          archive='edit-desk-agent-source (2).zip'
+          echo "aed3c17f1144419d17607a8cddf231b7c4efa4a1abcdf90740e2ffbfaf4210be  $archive" | sha256sum -c -
+          unzip -o "$archive"
+          git rm -q -- "$archive"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Add the edit desk agent"
+          git push
