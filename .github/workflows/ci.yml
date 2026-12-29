@@ -1,0 +1,32 @@
+name: test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v
+  real-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/edit-desk-agent
+          key: model-qwen2.5-1.5b-b13793
+      - name: Start the model
+        run: |
+          scripts/start_model.sh > server.log 2>&1 &
+          for i in $(seq 600); do curl -sf http://127.0.0.1:8555/health && exit 0; sleep 2; done
+          tail -50 server.log; exit 1
+      - name: Ask it real questions
+        run: python3 evals/run.py --out report.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: report.json
